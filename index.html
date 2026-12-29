@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prateek Perfume | Wear your mood</title>
+<meta name="description" content="Prateek Perfume: bold, long-wear scents for every mood.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#home">
+    <img src="logo.svg" alt="" width="42" height="42">
+    <span>Prateek Perfume</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links">
+    <a href="#home">Home</a>
+    <a href="#collection">Perfumes</a>
+    <a href="#finder">Scent finder</a>
+    <a href="#about">About</a>
+    <button class="text-btn" id="bagBtn">Bag (<span id="bagCount">0</span>)</button>
+    <button class="btn small" id="accountBtn">Log in</button>
+  </nav>
+</header>
+
+<main id="site">
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <h1>Wear the mood you’re in.</h1>
+      <p>Four moods, one bottle shape. Pick how you feel tonight and meet the scent that matches it.</p>
+      <div class="moods" id="moods" role="group" aria-label="Choose a mood"></div>
+      <div class="mood-info" aria-live="polite">
+        <h2 id="moodName"></h2>
+        <p id="moodNotes"></p>
+        <button class="btn" id="moodAdd">Add to bag</button>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="aura"></div>
+      <div class="bottle big">
+        <span class="cap"></span><span class="neck"></span>
+        <span class="glass"><span class="liquid"></span><span class="label">Prateek<small id="labelName"></small></span></span>
+      </div>
+      <div class="floor"></div>
+    </div>
+  </section>
+
+  <section class="section" id="collection">
+    <h2>The collection</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by scent family"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section finder" id="finder">
+    <div>
+      <h2>Find your signature</h2>
+      <p>Answer three quick questions and get one match.</p>
+    </div>
+    <form id="quiz">
+      <label>Where are you headed?
+        <select name="where" required>
+          <option value="">Choose one</option>
+          <option value="Sweet">A party or a date</option>
+          <option value="Floral">Brunch with friends</option>
+          <option value="Fresh">College or the gym</option>
+          <option value="Woody">A late-night drive</option>
+        </select>
+      </label>
+      <label>Your outfit energy?
+        <select name="fit" required>
+          <option value="">Choose one</option>
+          <option value="Sweet">Main character</option>
+          <option value="Floral">Soft and dreamy</option>
+          <option value="Fresh">Clean and minimal</option>
+          <option value="Woody">All black everything</option>
+        </select>
+      </label>
+      <label>Pick a smell you love
+        <select name="love" required>
+          <option value="">Choose one</option>
+          <option value="Sweet">Vanilla and caramel</option>
+          <option value="Floral">Fresh flowers</option>
+          <option value="Fresh">Rain and citrus</option>
+          <option value="Woody">Wood and smoke</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Show my match</button>
+      <p id="quizResult" class="result" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="section about" id="about">
+    <h2>About Prateek Perfume</h2>
+    <div class="about-grid">
+      <p class="lead">We make perfume for a generation that changes its mind, its playlist and its look, and wants a scent that keeps up.</p>
+      <div>
+        <p>Prateek Perfume is built on a simple idea: luxury should feel personal, not distant. Every scent lists its notes openly so you know what you’re buying.</p>
+        <dl>
+          <dt>Made for every identity</dt><dd>No “for him” or “for her”. Wear what feels right.</dd>
+          <dt>Layer it your way</dt><dd>Mix two bottles and create a scent nobody else has.</dd>
+          <dt>Start small</dt><dd>Try a 20 ml bottle before you commit to a full one.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="dashboard" hidden>
+  <div class="dash">
+    <aside>
+      <h2 id="dashHello"></h2>
+      <p id="dashEmail"></p>
+      <button data-tab="overview">Overview</button>
+      <button data-tab="orders">My orders</button>
+      <button data-tab="saved">Saved perfumes</button>
+      <button data-tab="profile">Profile</button>
+      <button id="logoutBtn">Log out</button>
+    </aside>
+    <section id="panel" aria-live="polite"></section>
+  </div>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Prateek Perfume. Demo store, no real payments are taken.</p>
+</footer>
+
+<dialog id="authDialog" aria-labelledby="authTitle">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2 id="authTitle">Log in</h2>
+  <form id="authForm" novalidate>
+    <label id="nameField" hidden>Your name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" minlength="6" autocomplete="current-password" required></label>
+    <p class="error" id="authError" role="alert"></p>
+    <button class="btn" type="submit" id="authSubmit">Log in</button>
+  </form>
+  <button class="text-btn" id="switchAuth">New here? Create an account</button>
+  <p class="hint">Demo login, saved only in this browser. Don’t use a real password.</p>
+</dialog>
+
+<dialog id="bagDialog" aria-labelledby="bagTitle">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2 id="bagTitle">Your bag</h2>
+  <ul id="bagList"></ul>
+  <p id="bagTotal"></p>
+  <button class="btn" id="checkoutBtn">Place demo order</button>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
